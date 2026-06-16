@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Family Chatbot</title>
+<style>
+body { font-family: Arial; max-width: 600px; margin: 40px auto; }
+#chat { border:1px solid #ccc; padding:15px; height:300px; overflow:auto; }
+input { width:75%; padding:10px; }
+button { padding:10px; }
+</style>
+</head>
+<body>
+
+<h2>Family Chatbot</h2>
+<div id="chat">Bot: Welcome! Ask me a question.<br></div>
+
+<input id="q" placeholder="Type your question">
+<button onclick="ask()">Send</button>
+
+<script>
+function ask(){
+ let q = document.getElementById("q").value.toLowerCase();
+ let ans = "Sorry, I don't know the answer.";
+
+ if(q.includes("father name"))
+   ans = "His name is Naveed Ahmad.";
+ else if(q.includes("father profession"))
+   ans = "He is an employee in Pakistan Railway.";
+ else if(q.includes("pakistan railway") || q.includes("job"))
+   ans = "He is a driver.";
+ else if(q.includes("experience"))
+   ans = "He has 21 years of experience in his career.";
+ else if(q.includes("responsibility"))
+   ans = "His main responsibility is his job and supporting his family financial health.";
+ else if(q.includes("retirement"))
+   ans = "He can take retirement after age 60.";
+ else if(q.includes("after retirement"))
+   ans = "He will spend time with family and take rest from job.";
+
+ document.getElementById("chat").innerHTML += 
+ "You: " + q + "<br>Bot: " + ans + "<br><br>";
+ document.getElementById("q").value="";
+}
+</script>
+
+</body>
+</html>
